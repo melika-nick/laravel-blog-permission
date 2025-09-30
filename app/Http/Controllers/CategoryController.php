@@ -25,4 +25,14 @@ class CategoryController extends Controller
     public function show(Category $category){
         return response()->json($category);
     }
+
+    public function update(Request $request, Category $category){
+        $request->validate([
+            'name'=>'required|string|max:255',
+        ]);
+
+        $category->update($request->only('name'));
+
+        return response()->json($category);
+    }
 }
