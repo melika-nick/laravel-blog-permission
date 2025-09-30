@@ -8,7 +8,6 @@ class Category extends Model
 {
     protected $fillable = [
         'name',
-        'post_id',
     ];
 
     public function post()
