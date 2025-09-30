@@ -12,4 +12,21 @@ class PostController extends Controller
         $posts = Post::with('category', 'user')->get();
         return response()->json($posts);
     }
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title'=>'required|string|max:255',
+            'content'=>'required|string',
+            'category_id'=>'required|exists:categories,id'
+        ]);
+
+        $post = Post::create([
+            'title'=>$request->title,
+            'content'=>$request->content,
+            'category_id'=>$request->category_id,
+            'user_id'=>$request->user()->id
+        ]);
+
+        return response()->json($post,201);
+    }
 }
