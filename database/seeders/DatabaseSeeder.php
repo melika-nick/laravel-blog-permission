@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,11 +15,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $admin = Role::create(['name' => 'admin']);
+        $editor = Role::create(['name' => 'editor']);
+        $viewer = Role::create(['name' => 'viewer']);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $createPost = Permission::create(['name' => 'create post']);
+        $editPost = Permission::create(['name' => 'edit post']);
+        $deletePost = Permission::create(['name' => 'delete post']);
+        $viewPost = Permission::create(['name' => 'view post']);
+
+        $admin->givePermissionTo(Permission::all());
+
+        $editor->givePermissionTo(['create post', 'edit post', 'view post']);
+
+        $viewer->givePermissionTo(['view post']);
     }
 }
