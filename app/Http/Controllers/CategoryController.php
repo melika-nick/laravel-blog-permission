@@ -35,4 +35,9 @@ class CategoryController extends Controller
 
         return response()->json($category);
     }
+
+    public function destroy(Category $category){
+        $category->delete();
+        return response()->json(null,204);
+    }
 }
