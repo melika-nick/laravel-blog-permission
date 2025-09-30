@@ -34,4 +34,17 @@ class PostController extends Controller
     {
         return $post->load('user','category');
     }
+
+    public function update(Request $request, Post $post)
+    {
+        $request->validate([
+            'title'=>'required|string|max:255',
+            'content'=>'required|string',
+            'category_id'=>'required|exists:categories,id'
+        ]);
+
+        $post->update($request->only('title','content','category_id'));
+
+        return response()->json($post);
+    }
 }
