@@ -10,4 +10,14 @@ class CategoryController extends Controller
         $categories = Category::all();
         return response()->json($categories);
     }
+
+    public function store(Request $request){
+        $request->validate([
+            'name'=>'required|string|max:255',
+        ]);
+
+        $category = Category::create($request->only('name'));
+
+        return response()->json($category,201);
+    }
 }
