@@ -38,6 +38,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category){
         $category->delete();
-        return response()->json(null,204);
+        return response()->json([
+            'message'=>'Category deleted successfully']);
     }
 }
