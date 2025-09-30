@@ -18,6 +18,6 @@ class Post extends Model
     }
     public function categories()
     {
-        return $this->hasOne(Category::class);
+        return $this->belongsTo(Category::class);
     }
 }
