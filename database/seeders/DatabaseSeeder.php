@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
-    public function run(): void
+    public function run()
     {
         $admin = Role::create(['name' => 'admin']);
         $editor = Role::create(['name' => 'editor']);
@@ -29,5 +29,11 @@ class DatabaseSeeder extends Seeder
         $editor->givePermissionTo(['create post', 'edit post', 'view post']);
 
         $viewer->givePermissionTo(['view post']);
+
+        return $this->call([
+            CategorySeeder::class,
+            UserSeeder::class,
+            PostSeeder::class
+        ]);
     }
 }
