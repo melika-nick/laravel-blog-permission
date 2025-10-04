@@ -28,6 +28,8 @@ Route::get('/test-job/{id}', function ($id) {
 
     SendWelcomeEmail::dispatch($user);
 
-    return "job added for user {$user->name}";
+    return response()->json([
+        'message' => "job added for user {$user->name}"
+    ]);
 });
 
