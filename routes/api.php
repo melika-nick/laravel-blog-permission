@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PostController;
+use App\Jobs\SendWelcomeEmail;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,4 +22,12 @@ Route::get('posts/{post}', [PostController::class, 'show'])->middleware(['auth:s
 Route::post('posts', [PostController::class, 'store'])->middleware(['auth:sanctum','role:admin|editor']);
 Route::put('posts/{post}', [PostController::class, 'update'])->middleware(['auth:sanctum','role:admin|editor']);
 Route::delete('posts/{post}', [PostController::class, 'destroy'])->middleware(['auth:sanctum','role:admin|editor']);
+
+Route::get('/test-job/{id}', function ($id) {
+    $user = User::findOrFail($id);
+
+    SendWelcomeEmail::dispatch($user);
+
+    return "job added for user {$user->name}";
+});
 
